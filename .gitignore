@@ -1,0 +1,19 @@
+# --- QuestaSim build and simulation outputs ---
+work/
+transcript
+sim.log
+*.wlf
+wlft*
+*.vstf
+*.ucdb
+vsim.dbg
+ 
+# --- Other waveform formats (other simulators) ---
+*.vcd
+*.fst
+ 
+# --- OS / editor clutter ---
+.DS_Store
+Thumbs.db
+*.swp
+*~
