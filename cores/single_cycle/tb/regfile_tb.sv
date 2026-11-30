@@ -1,3 +1,23 @@
+// -----------------------------------------------------------------------------
+// regfile_tb
+// Author: Aneesh Poddutur
+//
+// Timing: inputs are driven and outputs checked on the negedge; every task
+// starts and ends on a negedge. The first failure ends the run with $fatal.
+//
+// Test plan (in order):
+//  1. Reset: every register reads zero (both ports reading the same register)
+//  2. Unique values: write i to each of x1..x31, read it back on each port
+//  3. Aliasing: after ALL writes, read every register back again
+//  4. x0: a write is ignored; reads return zero; storage checked directly
+//     (dut.registers[0]) so the write guard is tested apart from the read mask
+//  5. Overwrite: x1 <- FEEDFACE, then x2 <- DEADBEEF with x1 unchanged
+//  6. Write zero: x1 <- 0 reads back as zero; x2 untouched
+//  7. Write enable low: an attempted write to x2 is ignored
+//  8. Read during write: in the write cycle x3 reads its OLD value on both
+//     ports; the new value appears after the clock edge
+// -----------------------------------------------------------------------------
+
 module regfile_tb;
 
     import sc_pkg::*;

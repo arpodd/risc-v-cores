@@ -1,3 +1,21 @@
+// -----------------------------------------------------------------------------
+// regfile: RISC-V register file
+// Author: Aneesh Poddutur
+//
+// - XREG registers of XLEN bits (from sc_pkg), 2 read ports, 1 write port
+// - Reads are combinational; writes happen on the rising clock edge
+//
+// Design decisions:
+// - Reset: n_rst clears every register. This is for deterministic simulation;
+//   the RISC-V spec leaves registers undefined at reset. Revisit for synthesis
+//   (area, and it prevents LUTRAM inference on FPGAs).
+// - x0: protected on both sides. Writes to address 0 are ignored, and reads of
+//   index 0 return zero, so x0 reads as zero even before reset.
+// - Read during write: reading the register being written returns the OLD
+//   value; the new value is visible after the clock edge. There is no bypass.
+//   The pipelined core will need write-before-read or forwarding here.
+// -----------------------------------------------------------------------------
+
 module regfile import sc_pkg::*; (
     input logic clk, n_rst,
     input reg_addr_t rs1, rs2, w_addr,
