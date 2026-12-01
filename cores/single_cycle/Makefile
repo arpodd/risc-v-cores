@@ -4,14 +4,17 @@
 #   make sim                 compile + run in batch mode (default testbench)
 #   make wave                compile + open the GUI with all signals in the wave window
 #   make sim TB=regfile_tb   pick a testbench by its top module name
+#   make alu.sv              compile one file (rtl/alu.sv or tb/alu.sv) to check for errors
+#   make alu_tb.sv           same as above, for a testbench (tb/alu_tb.sv)
 #   make clean               remove build outputs
 #
 # Run from this core's directory: paths in files.f are relative to here.
 # Convention: testbench module <name>_tb lives in tb/<name>_tb.sv
 
-TB      ?= regfile_tb
+TB      ?= alu_tb
 TB_SRC  := tb/$(TB).sv
 RTL_F   := files.f
+PKG     := rtl/sc_pkg.sv
 LIB     := work
 LOG     := sim.log
 
@@ -44,6 +47,14 @@ sim: compile
 	else \
 		echo "TEST PASSED: $(TB)"; \
 	fi
+
+# Compile a single file (plus the package it imports) to check for errors.
+# Use the bare file name (make alu.sv), not a path: looks in rtl/ then tb/.
+%.sv: $(LIB)
+	@f="$(firstword $(wildcard rtl/$*.sv tb/$*.sv))"; \
+	if [ -z "$$f" ]; then echo "No rtl/$*.sv or tb/$*.sv found"; exit 1; fi; \
+	echo "Checking $$f"; \
+	$(VLOG) $(VLOG_FLAGS) -work $(LIB) $(PKG) $$f
 
 wave: compile
 	$(VSIM) $(VSIM_FLAGS) $(LIB).$(TB) -do "add wave -r /*; run -all"
