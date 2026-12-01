@@ -21,7 +21,7 @@ This repository is an independent, from-scratch rebuild: no course code, paramet
  
 - [x] Package (`sc_pkg`): widths and shared types
 - [x] Register file + self-checking testbench
-- [ ] ALU
+- [x] ALU
 - [ ] Memory Controller
 - [ ] Control Unit
 - [ ] Top level + program tests
