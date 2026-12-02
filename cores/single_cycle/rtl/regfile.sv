@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------
-// regfile: RISC-V register file
+// regfile: RISC-V Register File
 // Author: Aneesh Poddutur
 //
 // - XREG registers of XLEN bits (from sc_pkg), 2 read ports, 1 write port

@@ -1,6 +1,9 @@
 // -----------------------------------------------------------------------------
 // alu: RISC-V Arithmetic Logic Unit
 // Author: Aneesh Poddutur
+//
+// Design decisions:
+// - no negative or overflow flag, since they're not part of the spec
 // -----------------------------------------------------------------------------
 
 module alu import sc_pkg::*; (
