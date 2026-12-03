@@ -17,3 +17,6 @@ vsim.dbg
 Thumbs.db
 *.swp
 *~
+
+# --- Drawings (for now) ---
+*.drawio

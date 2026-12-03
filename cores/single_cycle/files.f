@@ -7,3 +7,4 @@ rtl/sc_pkg.sv
 // RTL
 rtl/regfile.sv
 rtl/alu.sv
+rtl/imm_gen.sv

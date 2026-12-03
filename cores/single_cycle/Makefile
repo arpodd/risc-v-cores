@@ -11,7 +11,7 @@
 # Run from this core's directory: paths in files.f are relative to here.
 # Convention: testbench module <name>_tb lives in tb/<name>_tb.sv
 
-TB      ?= alu_tb
+TB      ?= imm_gen_tb
 TB_SRC  := tb/$(TB).sv
 RTL_F   := files.f
 PKG     := rtl/sc_pkg.sv

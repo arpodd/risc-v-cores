@@ -20,10 +20,11 @@ This repository is an independent, from-scratch rebuild: no course code, paramet
 ### `single_cycle` progress
  
 - [x] Package (`sc_pkg`): widths and shared types
-- [x] Register file + self-checking testbench
-- [x] ALU
-- [ ] Memory Controller
-- [ ] Control Unit
+- [x] Register File + testbench
+- [x] ALU + testbench
+- [x] Immediate Generator + testbench 
+- [ ] Memory Controller + testbench
+- [ ] Control Unit + testbench
 - [ ] Top level + program tests
 ## Repository layout
  
